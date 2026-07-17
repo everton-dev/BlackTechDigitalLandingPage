@@ -1,0 +1,129 @@
+@use '../../../../../styles/variables' as v;
+
+.lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// Honeypot — removed from the accessible layout and hidden off-screen.
+// Not display:none, so naive bots still see a fillable field.
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 16px;
+
+  @media (min-width: v.$bp-md) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.span-2 {
+  @media (min-width: v.$bp-md) {
+    grid-column: 1 / -1;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 22px;
+  border-radius: var(--btd-radius-sm);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.btn.block {
+  width: 100%;
+  margin-top: 8px;
+}
+.btn-primary {
+  color: #fff;
+  background: var(--btd-gradient);
+  box-shadow: var(--btd-glow);
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 0 32px rgba(139, 92, 246, 0.6);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+.btn-ghost {
+  color: var(--btd-text);
+  background: transparent;
+  border: 1px solid var(--btd-border);
+  &:hover {
+    border-color: var(--btd-purple);
+  }
+}
+
+.consent {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--btd-text-muted);
+  text-align: center;
+}
+
+// --- Result states ---------------------------------------------------------
+.result {
+  border-radius: var(--btd-radius);
+  padding: 16px;
+}
+.result.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  padding: 32px 20px;
+
+  mat-icon {
+    color: var(--btd-cyan);
+    font-size: 3rem;
+    width: 3rem;
+    height: 3rem;
+  }
+  h3 {
+    margin: 0;
+  }
+  p {
+    color: var(--btd-text-muted);
+    margin: 0 0 8px;
+  }
+}
+.result.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  margin: 4px 0;
+
+  mat-icon {
+    color: #ef4444;
+  }
+  p {
+    margin: 4px 0 0;
+    color: var(--btd-text-muted);
+    font-size: 0.9rem;
+  }
+}

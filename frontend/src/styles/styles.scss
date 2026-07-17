@@ -1,0 +1,132 @@
+// =============================================================================
+// Global stylesheet — Black Tech Digital
+// Angular Material dark theme + design tokens + base resets.
+// =============================================================================
+@use '@angular/material' as mat;
+@use './variables' as v;
+
+// --- Angular Material theme (M3 dark) --------------------------------------
+// Uses Material's system-level theming; brand accents are applied via the
+// --btd-* custom properties in components so we keep full control of the neon look.
+html {
+  color-scheme: dark;
+  @include mat.theme(
+    (
+      color: (
+        theme-type: dark,
+        primary: mat.$violet-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+// --- Design tokens as CSS custom properties --------------------------------
+:root {
+  --btd-purple: #{v.$btd-purple};
+  --btd-purple-deep: #{v.$btd-purple-deep};
+  --btd-blue: #{v.$btd-blue};
+  --btd-blue-deep: #{v.$btd-blue-deep};
+  --btd-cyan: #{v.$btd-cyan};
+
+  --btd-bg: #{v.$btd-bg};
+  --btd-surface: #{v.$btd-surface};
+  --btd-surface-2: #{v.$btd-surface-2};
+  --btd-border: #{v.$btd-border};
+
+  --btd-text: #{v.$btd-text};
+  --btd-text-muted: #{v.$btd-text-muted};
+
+  --btd-max-width: #{v.$btd-max-width};
+  --btd-radius: #{v.$btd-radius};
+  --btd-radius-sm: #{v.$btd-radius-sm};
+
+  // Signature gradient + glow, reused everywhere for consistency.
+  --btd-gradient: linear-gradient(135deg, var(--btd-purple) 0%, var(--btd-blue) 100%);
+  --btd-gradient-text: linear-gradient(135deg, #a78bfa 0%, #60a5fa 50%, var(--btd-cyan) 100%);
+  --btd-glow: 0 0 24px rgba(139, 92, 246, 0.45);
+  --btd-glow-blue: 0 0 24px rgba(59, 130, 246, 0.4);
+}
+
+// --- Base reset ------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% -10%, rgba(139, 92, 246, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 0%, rgba(59, 130, 246, 0.1), transparent 35%),
+    var(--btd-bg);
+  color: var(--btd-text);
+  font-family: Roboto, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+// --- Shared utilities ------------------------------------------------------
+.btd-container {
+  width: 100%;
+  max-width: var(--btd-max-width);
+  margin-inline: auto;
+  padding-inline: 20px;
+
+  @media (min-width: v.$bp-md) {
+    padding-inline: 32px;
+  }
+}
+
+// Gradient-filled text (headlines/highlights).
+.btd-gradient-text {
+  background: var(--btd-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// Below-the-fold perf hint: skip rendering work until scrolled near.
+.btd-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+// Respect users who prefer reduced motion.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

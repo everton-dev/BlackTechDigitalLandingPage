@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Localized landing-page URLs with hreflang alternates. Update the domain to the
+  real one before deploying (matches environment.prod.ts siteUrl).
+-->
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://blacktech.digital/pt</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://blacktech.digital/pt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://blacktech.digital/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://blacktech.digital/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blacktech.digital/pt" />
+  </url>
+  <url>
+    <loc>https://blacktech.digital/en</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://blacktech.digital/pt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://blacktech.digital/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://blacktech.digital/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blacktech.digital/pt" />
+  </url>
+  <url>
+    <loc>https://blacktech.digital/es</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://blacktech.digital/pt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://blacktech.digital/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://blacktech.digital/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blacktech.digital/pt" />
+  </url>
+</urlset>

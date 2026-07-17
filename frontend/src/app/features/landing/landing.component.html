@@ -1,0 +1,114 @@
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="btd-container hero-inner">
+    <span class="badge">{{ 'hero.badge' | translate }}</span>
+
+    <h1 class="hero-title">
+      {{ 'hero.title' | translate }}
+      <span class="btd-gradient-text">{{ 'hero.highlight' | translate }}</span>
+    </h1>
+
+    <p class="hero-subtitle">{{ 'hero.subtitle' | translate }}</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" [routerLink]="['/', i18n.locale()]" fragment="contact">
+        {{ 'hero.primaryCta' | translate }}
+      </a>
+      <a class="btn btn-ghost" [routerLink]="['/', i18n.locale()]" fragment="products">
+        {{ 'hero.secondaryCta' | translate }}
+      </a>
+    </div>
+
+    <p class="hero-trust">{{ 'hero.trust' | translate }}</p>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section id="products" class="section btd-defer">
+  <div class="btd-container">
+    <header class="section-head">
+      <h2 class="section-title">{{ 'products.sectionTitle' | translate }}</h2>
+      <p class="section-subtitle">{{ 'products.sectionSubtitle' | translate }}</p>
+    </header>
+
+    <div class="product-grid">
+      @for (product of products(); track product.id) {
+        <article class="product-card">
+          <div class="product-icon">
+            <mat-icon>{{ product.icon }}</mat-icon>
+          </div>
+          <span class="wl-badge">{{ 'products.whiteLabelBadge' | translate }}</span>
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-tagline">{{ product.tagline }}</p>
+          <p class="product-desc">{{ product.description }}</p>
+          <ul class="feature-list">
+            @for (feature of product.features; track feature) {
+              <li>
+                <mat-icon class="tick">check_circle</mat-icon>
+                <span>{{ feature }}</span>
+              </li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how-it-works" class="section section-alt btd-defer">
+  <div class="btd-container">
+    <header class="section-head">
+      <h2 class="section-title">{{ 'howItWorks.sectionTitle' | translate }}</h2>
+      <p class="section-subtitle">{{ 'howItWorks.sectionSubtitle' | translate }}</p>
+    </header>
+
+    <ol class="steps-grid">
+      @for (step of steps(); track step.title; let i = $index) {
+        <li class="step-card">
+          <span class="step-num">{{ i + 1 }}</span>
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-desc">{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing" class="section btd-defer">
+  <div class="btd-container">
+    <header class="section-head">
+      <h2 class="section-title">{{ 'pricing.sectionTitle' | translate }}</h2>
+      <p class="section-subtitle">{{ 'pricing.sectionSubtitle' | translate }}</p>
+    </header>
+
+    <div class="pricing-card">
+      <span class="popular-badge">{{ 'pricing.mostPopular' | translate }}</span>
+      <ul class="pricing-features">
+        @for (feature of pricingFeatures(); track feature) {
+          <li>
+            <mat-icon class="tick">check_circle</mat-icon>
+            <span>{{ feature }}</span>
+          </li>
+        }
+      </ul>
+      <a class="btn btn-primary block" [routerLink]="['/', i18n.locale()]" fragment="contact">
+        {{ 'pricing.ctaChoose' | translate }}
+      </a>
+      <p class="pricing-hint">{{ 'pricing.yearlyHint' | translate }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEAD FORM (wiring completed in Task 4) ================= -->
+<section id="contact" class="section section-alt btd-defer">
+  <div class="btd-container narrow">
+    <header class="section-head">
+      <h2 class="section-title">{{ 'leadForm.sectionTitle' | translate }}</h2>
+      <p class="section-subtitle">{{ 'leadForm.sectionSubtitle' | translate }}</p>
+    </header>
+
+    <app-lead-form />
+  </div>
+</section>

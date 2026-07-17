@@ -1,0 +1,137 @@
+@use '../../../styles/variables' as v;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  background: rgba(10, 10, 18, 0.55);
+  border-bottom: 1px solid transparent;
+  transition: background 0.25s ease, border-color 0.25s ease;
+
+  &.scrolled {
+    background: rgba(10, 10, 18, 0.9);
+    border-bottom-color: var(--btd-border);
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+}
+
+// --- Brand -----------------------------------------------------------------
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.brand-mark {
+  font-size: 1.3rem;
+  background: var(--btd-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.brand-name {
+  background: var(--btd-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// --- Desktop nav (hidden on mobile) ----------------------------------------
+.nav-desktop {
+  display: none;
+  gap: 28px;
+
+  @media (min-width: v.$bp-lg) {
+    display: flex;
+    align-items: center;
+  }
+}
+.nav-link {
+  color: var(--btd-text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  &:hover {
+    color: var(--btd-text);
+  }
+}
+
+// --- Actions ---------------------------------------------------------------
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: var(--btd-radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #fff;
+  background: var(--btd-gradient);
+  box-shadow: var(--btd-glow);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 32px rgba(139, 92, 246, 0.6);
+  }
+}
+
+.nav-desktop-cta {
+  display: none;
+  @media (min-width: v.$bp-lg) {
+    display: inline-flex;
+  }
+}
+
+// --- Mobile menu toggle ----------------------------------------------------
+.menu-toggle {
+  color: var(--btd-text);
+  @media (min-width: v.$bp-lg) {
+    display: none;
+  }
+}
+
+// --- Mobile nav panel ------------------------------------------------------
+.nav-mobile {
+  border-top: 1px solid var(--btd-border);
+  background: rgba(10, 10, 18, 0.98);
+  padding: 12px 0 20px;
+
+  .btd-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  @media (min-width: v.$bp-lg) {
+    display: none;
+  }
+}
+.nav-link-mobile {
+  padding: 14px 4px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--btd-text);
+  border-bottom: 1px solid var(--btd-border);
+}
+.cta-mobile {
+  margin-top: 14px;
+  padding: 14px;
+  font-size: 1rem;
+}

@@ -1,0 +1,56 @@
+<footer class="site-footer">
+  <div class="btd-container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a class="brand" [routerLink]="homeLink()">
+          <span class="brand-mark" aria-hidden="true">◈</span>
+          <span class="brand-name">{{ 'header.brand' | translate }}</span>
+        </a>
+        <p class="tagline">{{ 'footer.tagline' | translate }}</p>
+      </div>
+
+      <!-- Solutions -->
+      <nav class="footer-col" aria-label="Solutions">
+        <h4>{{ 'footer.productsTitle' | translate }}</h4>
+        <a [routerLink]="homeLink()" fragment="products">
+          {{ 'products.realEstate.name' | translate }}
+        </a>
+        <a [routerLink]="homeLink()" fragment="products">
+          {{ 'products.music.name' | translate }}
+        </a>
+        <a [routerLink]="homeLink()" fragment="products">
+          {{ 'products.martialArts.name' | translate }}
+        </a>
+      </nav>
+
+      <!-- Company -->
+      <nav class="footer-col" aria-label="Company">
+        <h4>{{ 'footer.companyTitle' | translate }}</h4>
+        <a [routerLink]="homeLink()" fragment="how-it-works">
+          {{ 'header.nav.howItWorks' | translate }}
+        </a>
+        <a [routerLink]="homeLink()" fragment="pricing">
+          {{ 'header.nav.pricing' | translate }}
+        </a>
+        <a [routerLink]="homeLink()" fragment="contact">
+          {{ 'footer.contact' | translate }}
+        </a>
+      </nav>
+
+      <!-- Legal -->
+      <nav class="footer-col" aria-label="Legal">
+        <h4>{{ 'footer.legalTitle' | translate }}</h4>
+        <a [routerLink]="homeLink()">{{ 'footer.privacy' | translate }}</a>
+        <a [routerLink]="homeLink()">{{ 'footer.terms' | translate }}</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        © {{ year }} {{ 'header.brand' | translate }}.
+        {{ 'footer.rights' | translate }}
+      </span>
+    </div>
+  </div>
+</footer>

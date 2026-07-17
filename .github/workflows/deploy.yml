@@ -1,0 +1,197 @@
+# =============================================================================
+# CI/CD — Black Tech Digital
+# Test → build & push images to Docker Hub → deploy to the Hostinger VPS.
+#
+# Required GitHub Secrets (Settings → Secrets and variables → Actions):
+#   DOCKERHUB_USERNAME   Docker Hub account name
+#   DOCKERHUB_TOKEN      Docker Hub access token (NOT the password)
+#   VPS_HOST             VPS IP or hostname
+#   VPS_USER             SSH user (e.g. root or a deploy user)
+#   VPS_SSH_KEY          Private SSH deploy key (PEM) authorised on the VPS
+#   VPS_SSH_PORT         SSH port (optional; defaults to 22)
+#   DOMAIN               Public domain (no scheme), e.g. blacktech.digital
+#   CERTBOT_EMAIL        Email for Let's Encrypt notices
+#   SMTP_ENABLED, SMTP_HOST, SMTP_PORT, SMTP_USE_STARTTLS, SMTP_USERNAME,
+#   SMTP_PASSWORD, SMTP_FROM_ADDRESS, SMTP_FROM_NAME, SMTP_TO_ADDRESS
+#   WEBHOOK_ENABLED, WEBHOOK_URL
+# =============================================================================
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+# Only one deploy at a time; cancel superseded runs on the same branch.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WEB_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/btd-web
+  API_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/btd-api
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1) TEST — gate: nothing builds or deploys unless both apps pass.
+  # ---------------------------------------------------------------------------
+  test:
+    name: Test & Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # --- Backend: restore, build, test ---
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Backend restore
+        run: dotnet restore backend/BlackTech.sln
+
+      - name: Backend build
+        run: dotnet build backend/BlackTech.sln -c Release --no-restore
+
+      - name: Backend tests
+        run: dotnet test backend/BlackTech.sln -c Release --no-build --verbosity normal
+
+      # --- Frontend: install & production build (SSR) ---
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Frontend install
+        working-directory: frontend
+        run: npm ci
+
+      - name: Frontend build (SSR)
+        working-directory: frontend
+        run: npm run build
+
+  # ---------------------------------------------------------------------------
+  # 2) BUILD & PUSH — build both images, tag latest + commit SHA, push.
+  # ---------------------------------------------------------------------------
+  build-push:
+    name: Build & Push Images
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      image_tag: ${{ github.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # --- Angular SSR image ---
+      - name: Build & push web (Angular SSR)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: true
+          tags: |
+            ${{ env.WEB_IMAGE }}:latest
+            ${{ env.WEB_IMAGE }}:${{ github.sha }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,scope=web,mode=max
+
+      # --- .NET API image ---
+      - name: Build & push api (.NET 10)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: |
+            ${{ env.API_IMAGE }}:latest
+            ${{ env.API_IMAGE }}:${{ github.sha }}
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,scope=api,mode=max
+
+  # ---------------------------------------------------------------------------
+  # 3) DEPLOY — SSH to the VPS, sync configs, write .env, pull & up.
+  # ---------------------------------------------------------------------------
+  deploy:
+    name: Deploy to VPS
+    needs: build-push
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          IMAGE_TAG: ${{ needs.build-push.outputs.image_tag }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_SSH_PORT }}
+          # Pass the values the remote script needs into the SSH session.
+          envs: IMAGE_TAG
+          script_stop: true
+          script: |
+            set -eu
+            APP_DIR=/opt/blacktech
+
+            echo "### Syncing repository (compose / nginx / scripts) ..."
+            cd "$APP_DIR"
+            git fetch --all
+            git reset --hard origin/main
+
+            echo "### Writing .env from GitHub Secrets ..."
+            cat > "$APP_DIR/.env" <<'ENVEOF'
+            DOMAIN=${{ secrets.DOMAIN }}
+            DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }}
+            IMAGE_TAG=${{ needs.build-push.outputs.image_tag }}
+            CERTBOT_EMAIL=${{ secrets.CERTBOT_EMAIL }}
+            CERTBOT_STAGING=0
+            SMTP_ENABLED=${{ secrets.SMTP_ENABLED }}
+            SMTP_HOST=${{ secrets.SMTP_HOST }}
+            SMTP_PORT=${{ secrets.SMTP_PORT }}
+            SMTP_USE_STARTTLS=${{ secrets.SMTP_USE_STARTTLS }}
+            SMTP_USERNAME=${{ secrets.SMTP_USERNAME }}
+            SMTP_PASSWORD=${{ secrets.SMTP_PASSWORD }}
+            SMTP_FROM_ADDRESS=${{ secrets.SMTP_FROM_ADDRESS }}
+            SMTP_FROM_NAME=${{ secrets.SMTP_FROM_NAME }}
+            SMTP_TO_ADDRESS=${{ secrets.SMTP_TO_ADDRESS }}
+            WEBHOOK_ENABLED=${{ secrets.WEBHOOK_ENABLED }}
+            WEBHOOK_URL=${{ secrets.WEBHOOK_URL }}
+            ENVEOF
+            chmod 600 "$APP_DIR/.env"
+
+            echo "### Logging in to Docker Hub ..."
+            echo "${{ secrets.DOCKERHUB_TOKEN }}" | \
+              docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
+            COMPOSE="docker compose -f docker-compose.yml -f docker-compose.prod.yml"
+
+            echo "### Pulling new images ($IMAGE_TAG) ..."
+            $COMPOSE pull web api
+
+            echo "### Starting services ..."
+            $COMPOSE up -d --remove-orphans
+
+            echo "### Pruning old images ..."
+            docker image prune -f
+
+            echo "### Verifying API health ..."
+            sleep 8
+            $COMPOSE exec -T api curl -fsS http://localhost:8080/health
+
+            echo "### Deploy complete: $IMAGE_TAG"

@@ -1,0 +1,33 @@
+// =============================================================================
+// Black Tech Digital — Design Tokens (SCSS mirrors of the CSS custom properties)
+// Use the CSS vars (var(--btd-*)) in component styles; these SCSS maps exist for
+// build-time math (e.g. Angular Material palette generation).
+// =============================================================================
+
+// Brand neon accents
+$btd-purple: #8b5cf6; // primary neon purple
+$btd-purple-deep: #6d28d9;
+$btd-blue: #3b82f6; // secondary neon blue
+$btd-blue-deep: #1d4ed8;
+$btd-cyan: #22d3ee; // highlight glow
+
+// Dark surfaces
+$btd-bg: #0a0a12; // page background (near-black, slight blue)
+$btd-surface: #12121f; // cards / panels
+$btd-surface-2: #1a1a2e; // elevated panels
+$btd-border: #262640;
+
+// Text
+$btd-text: #f4f4f8;
+$btd-text-muted: #a0a0b8;
+
+// Layout
+$btd-max-width: 1200px;
+$btd-radius: 16px;
+$btd-radius-sm: 10px;
+
+// Breakpoints (Mobile-First: min-width only)
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;

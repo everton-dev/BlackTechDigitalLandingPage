@@ -1,0 +1,38 @@
+# =============================================================================
+# Production overrides. Deploy with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# On the VPS we pull prebuilt images from Docker Hub (pushed by CI) instead of
+# building from source, and add restart + healthcheck policies.
+# =============================================================================
+
+services:
+  web:
+    # !reset removes the inherited `build` block so the server only ever pulls
+    # the prebuilt image (Compose spec override semantics).
+    build: !reset null
+    image: ${DOCKERHUB_USERNAME}/btd-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  api:
+    build: !reset null
+    image: ${DOCKERHUB_USERNAME}/btd-api:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  nginx:
+    restart: unless-stopped
+
+  certbot:
+    restart: unless-stopped

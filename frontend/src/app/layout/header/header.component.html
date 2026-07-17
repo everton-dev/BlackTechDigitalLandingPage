@@ -1,0 +1,72 @@
+<header class="site-header" [class.scrolled]="scrolled()">
+  <div class="btd-container bar">
+    <!-- Brand -->
+    <a class="brand" [routerLink]="homeLink()" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-name">{{ 'header.brand' | translate }}</span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="nav-desktop" aria-label="Primary">
+      @for (link of navLinks; track link.fragment) {
+        <a
+          [routerLink]="homeLink()"
+          [fragment]="link.fragment"
+          class="nav-link"
+        >
+          {{ link.key | translate }}
+        </a>
+      }
+    </nav>
+
+    <!-- Right-side actions -->
+    <div class="actions">
+      <app-language-selector />
+
+      <a
+        class="cta-btn nav-desktop-cta"
+        [routerLink]="homeLink()"
+        fragment="contact"
+      >
+        {{ 'header.cta' | translate }}
+      </a>
+
+      <button
+        mat-icon-button
+        class="menu-toggle"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-nav"
+        aria-label="Menu"
+        (click)="toggleMenu()"
+      >
+        <mat-icon>{{ menuOpen() ? 'close' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile navigation panel -->
+  @if (menuOpen()) {
+    <nav id="mobile-nav" class="nav-mobile" aria-label="Mobile">
+      <div class="btd-container">
+        @for (link of navLinks; track link.fragment) {
+          <a
+            [routerLink]="homeLink()"
+            [fragment]="link.fragment"
+            class="nav-link-mobile"
+            (click)="closeMenu()"
+          >
+            {{ link.key | translate }}
+          </a>
+        }
+        <a
+          class="cta-btn cta-mobile"
+          [routerLink]="homeLink()"
+          fragment="contact"
+          (click)="closeMenu()"
+        >
+          {{ 'header.cta' | translate }}
+        </a>
+      </div>
+    </nav>
+  }
+</header>

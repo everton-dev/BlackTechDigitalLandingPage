@@ -1,0 +1,59 @@
+# =============================================================================
+# EditorConfig — consistent formatting across the monorepo (frontend + backend).
+# https://editorconfig.org
+# =============================================================================
+root = true
+
+# --- Defaults for every file -------------------------------------------------
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# --- C# (.NET backend) -------------------------------------------------------
+[*.cs]
+indent_size = 4
+
+# Language conventions
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:warning
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = true:silent
+csharp_style_var_for_built_in_types = false:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+dotnet_style_prefer_conditional_expression_over_return = true:suggestion
+
+# Naming: private fields → _camelCase
+dotnet_naming_rule.private_fields_underscore.severity = suggestion
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_prefix
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_prefix.capitalization = camel_case
+dotnet_naming_style.underscore_prefix.required_prefix = _
+
+# --- Project / config files --------------------------------------------------
+[*.{csproj,props,targets}]
+indent_size = 2
+
+[*.{json,jsonc,webmanifest}]
+indent_size = 2
+
+[*.{yml,yaml}]
+indent_size = 2
+
+# --- Frontend (TS / HTML / SCSS) --------------------------------------------
+[*.{ts,js,mjs,html,scss,css}]
+indent_size = 2
+quote_type = single
+
+# --- Markdown ----------------------------------------------------------------
+[*.md]
+trim_trailing_whitespace = false   # trailing spaces are significant (hard breaks)
+
+# --- Shell scripts -----------------------------------------------------------
+[*.sh]
+end_of_line = lf

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="text" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a78bfa" />
+      <stop offset="50%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="18%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="95%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0a0a12" />
+  <rect width="1200" height="630" fill="url(#glow1)" />
+  <rect width="1200" height="630" fill="url(#glow2)" />
+
+  <!-- Brand mark -->
+  <g transform="translate(96, 96)">
+    <path d="M32 0 L64 32 L32 64 L0 32 Z" fill="none" stroke="url(#mark)" stroke-width="5" stroke-linejoin="round" />
+    <path d="M32 14 L50 32 L32 50 L14 32 Z" fill="url(#mark)" />
+    <text x="88" y="44" font-family="Roboto, Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#f4f4f8">Black Tech Digital</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="96" y="320" font-family="Roboto, Segoe UI, sans-serif" font-size="76" font-weight="700" fill="#f4f4f8">SaaS White-Label</text>
+  <text x="96" y="410" font-family="Roboto, Segoe UI, sans-serif" font-size="76" font-weight="700" fill="url(#text)">premium, preço justo</text>
+
+  <!-- Subtitle -->
+  <text x="96" y="480" font-family="Roboto, Segoe UI, sans-serif" font-size="32" font-weight="400" fill="#a0a0b8">Imobiliárias · Escolas de Música · Artes Marciais</text>
+
+  <!-- Footer chip -->
+  <text x="96" y="560" font-family="Roboto, Segoe UI, sans-serif" font-size="26" font-weight="500" fill="#22d3ee">Sua marca. Seu domínio. Sua cor.</text>
+</svg>

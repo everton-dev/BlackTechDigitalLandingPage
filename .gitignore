@@ -1,0 +1,28 @@
+# ---- Secrets / environment ----
+.env
+*.local.json
+appsettings.*.local.json
+
+# ---- Node / Angular ----
+node_modules/
+frontend/dist/
+frontend/.angular/
+npm-debug.log*
+yarn-error.log*
+
+# ---- .NET ----
+[Bb]in/
+[Oo]bj/
+*.user
+.vs/
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- Certs / runtime data (managed by Docker volumes, never in git) ----
+certbot/
+letsencrypt/
