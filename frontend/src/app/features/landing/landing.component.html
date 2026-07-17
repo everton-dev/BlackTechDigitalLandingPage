@@ -1,10 +1,25 @@
 <!-- ================= HERO ================= -->
 <section class="hero">
+
+  <!-- Ambient aurora orbs — CSS-only, hardware-accelerated -->
+  <div class="hero-aurora" aria-hidden="true">
+    <div class="aurora-orb aurora-orb--purple"></div>
+    <div class="aurora-orb aurora-orb--blue"></div>
+    <div class="aurora-orb aurora-orb--emerald"></div>
+  </div>
+
   <div class="btd-container hero-inner">
-    <span class="badge">{{ 'hero.badge' | translate }}</span>
+
+    <!-- Pulsing badge -->
+    <div class="hero-badge-wrap">
+      <span class="hero-badge">
+        <span class="badge-pulse" aria-hidden="true"></span>
+        {{ 'hero.badge' | translate }}
+      </span>
+    </div>
 
     <h1 class="hero-title">
-      {{ 'hero.title' | translate }}
+      {{ 'hero.title' | translate }}<br />
       <span class="btd-gradient-text">{{ 'hero.highlight' | translate }}</span>
     </h1>
 
@@ -12,7 +27,11 @@
 
     <div class="hero-actions">
       <a class="btn btn-primary" [routerLink]="['/', i18n.locale()]" fragment="contact">
-        {{ 'hero.primaryCta' | translate }}
+        <span>{{ 'hero.primaryCta' | translate }}</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </a>
       <a class="btn btn-ghost" [routerLink]="['/', i18n.locale()]" fragment="products">
         {{ 'hero.secondaryCta' | translate }}
@@ -20,35 +39,84 @@
     </div>
 
     <p class="hero-trust">{{ 'hero.trust' | translate }}</p>
+
+    <!-- Social proof ticker -->
+    <div class="hero-stats" aria-label="Key metrics">
+      <div class="stat">
+        <span class="stat-value btd-gradient-text">3</span>
+        <span class="stat-label">SaaS Verticais</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat">
+        <span class="stat-value btd-gradient-text">100%</span>
+        <span class="stat-label">White-Label</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat">
+        <span class="stat-value btd-gradient-text">&lt; 7 dias</span>
+        <span class="stat-label">Time-to-Market</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<!-- ================= PRODUCTS ================= -->
+<!-- ================= PRODUCTS — BENTO GRID ================= -->
 <section id="products" class="section btd-defer">
+
+  <!-- Ambient orb for the products section -->
+  <div class="products-aurora" aria-hidden="true">
+    <div class="aurora-orb aurora-orb--blue aurora-orb--sm"></div>
+  </div>
+
   <div class="btd-container">
     <header class="section-head">
+      <span class="section-eyebrow">{{ 'products.whiteLabelBadge' | translate }}</span>
       <h2 class="section-title">{{ 'products.sectionTitle' | translate }}</h2>
       <p class="section-subtitle">{{ 'products.sectionSubtitle' | translate }}</p>
     </header>
 
-    <div class="product-grid">
-      @for (product of products(); track product.id) {
-        <article class="product-card">
-          <div class="product-icon">
-            <mat-icon>{{ product.icon }}</mat-icon>
+    <!-- Asymmetric bento grid -->
+    <div class="bento-grid">
+      @for (product of products(); track product.id; let i = $index) {
+        <article class="bento-card bento-card--{{ product.id }}"
+                 [attr.data-index]="i">
+
+          <!-- Card ambient glow (reacts to hover via CSS sibling) -->
+          <div class="card-glow" aria-hidden="true"></div>
+
+          <!-- Top row -->
+          <div class="card-header">
+            <div class="card-icon">
+              <mat-icon>{{ product.icon }}</mat-icon>
+            </div>
+            <span class="card-wl-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              {{ 'products.whiteLabelBadge' | translate }}
+            </span>
           </div>
-          <span class="wl-badge">{{ 'products.whiteLabelBadge' | translate }}</span>
-          <h3 class="product-name">{{ product.name }}</h3>
-          <p class="product-tagline">{{ product.tagline }}</p>
-          <p class="product-desc">{{ product.description }}</p>
-          <ul class="feature-list">
+
+          <!-- Content -->
+          <h3 class="card-name">{{ product.name }}</h3>
+          <p class="card-tagline">{{ product.tagline }}</p>
+          <p class="card-desc">{{ product.description }}</p>
+
+          <!-- Feature chips -->
+          <ul class="card-features">
             @for (feature of product.features; track feature) {
-              <li>
-                <mat-icon class="tick">check_circle</mat-icon>
+              <li class="card-feature">
+                <mat-icon class="feature-tick">check_circle</mat-icon>
                 <span>{{ feature }}</span>
               </li>
             }
           </ul>
+
+          <!-- Card CTA -->
+          <a class="card-cta" [routerLink]="['/', i18n.locale()]" fragment="contact">
+            Saber mais
+            <mat-icon class="cta-icon">arrow_forward</mat-icon>
+          </a>
+
         </article>
       }
     </div>
@@ -101,7 +169,7 @@
   </div>
 </section>
 
-<!-- ================= LEAD FORM (wiring completed in Task 4) ================= -->
+<!-- ================= LEAD FORM ================= -->
 <section id="contact" class="section section-alt btd-defer">
   <div class="btd-container narrow">
     <header class="section-head">

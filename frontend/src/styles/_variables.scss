@@ -1,32 +1,32 @@
 // =============================================================================
-// Black Tech Digital — Design Tokens (SCSS mirrors of the CSS custom properties)
-// Use the CSS vars (var(--btd-*)) in component styles; these SCSS maps exist for
-// build-time math (e.g. Angular Material palette generation).
+// Black Tech Digital — Design Tokens
 // =============================================================================
 
-// Brand neon accents
-$btd-purple: #8b5cf6; // primary neon purple
-$btd-purple-deep: #6d28d9;
-$btd-blue: #3b82f6; // secondary neon blue
-$btd-blue-deep: #1d4ed8;
-$btd-cyan: #22d3ee; // highlight glow
+// Brand palette — high-vibrancy, used tastefully
+$btd-purple:       #A855F7;  // electric purple  (primary accent)
+$btd-purple-deep:  #7C3AED;
+$btd-blue:         #3B82F6;  // cyber blue       (secondary accent)
+$btd-blue-deep:    #1D4ED8;
+$btd-emerald:      #10B981;  // emerald green    (success / conversion)
+$btd-cyan:         #22D3EE;  // highlight glow
 
-// Dark surfaces
-$btd-bg: #0a0a12; // page background (near-black, slight blue)
-$btd-surface: #12121f; // cards / panels
-$btd-surface-2: #1a1a2e; // elevated panels
-$btd-border: #262640;
+// Cinematic dark surfaces — never a flat pure black
+$btd-bg:        #030303;   // page canvas
+$btd-bg-2:      #0A0A0C;   // slightly lifted sections
+$btd-surface:   #0D0D11;   // cards (before glassmorphism)
+$btd-surface-2: #111116;   // elevated panels
+$btd-border:    rgba(255, 255, 255, 0.08);
 
 // Text
-$btd-text: #f4f4f8;
-$btd-text-muted: #a0a0b8;
+$btd-text:       #FFFFFF;
+$btd-text-muted: #94A3B8;
 
 // Layout
 $btd-max-width: 1200px;
-$btd-radius: 16px;
-$btd-radius-sm: 10px;
+$btd-radius:    20px;
+$btd-radius-sm: 12px;
 
-// Breakpoints (Mobile-First: min-width only)
+// Breakpoints (Mobile-First)
 $bp-sm: 480px;
 $bp-md: 768px;
 $bp-lg: 1024px;
