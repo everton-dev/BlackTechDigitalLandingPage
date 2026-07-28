@@ -124,11 +124,32 @@ img { max-width: 100%; display: block; }
   contain-intrinsic-size: auto 600px;
 }
 
-// Reduced motion
+// Reduced motion — covers both CSS animations and GSAP-driven transforms.
+// Elements targeted by appReveal/appParallax start visible so users with
+// reduced-motion preference never see invisible content.
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+
+  // Ensure GSAP-hidden elements become visible when motion is reduced.
+  // (GSAP sets opacity:0 + translateY on init; this overrides it.)
+  [appReveal],
+  [appParallax] {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+
+// GPU compositing hints for JS-animated elements.
+// Declared here so they apply even before GSAP sets willChange inline.
+[appReveal] {
+  will-change: transform, opacity;
+}
+
+[appParallax] {
+  will-change: transform;
 }
